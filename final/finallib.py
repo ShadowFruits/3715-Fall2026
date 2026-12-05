@@ -117,3 +117,29 @@ def empirical_error_rate(decisions, truth):
 
 #Counts the wrong decisions and divides by the total number of decisions
 	return float(numpy.mean(decisions != truth))
+
+
+def eclipse_fraction(h_km, beta, r_e_km=6378.0):
+	#Fraction of a circular orbit spent in the Earth's shadow, using a cylindrical shadow. beta is the sun beta angle in radians and can be an array. The default Earth radius is the 6378 km used in our CDR.
+
+#Orbit radius, the distance from the center of the Earth to the spacecraft
+	r = r_e_km + h_km
+
+#Cosine of the half angle of the part of the orbit that is inside the shadow
+	arg = numpy.sqrt(h_km**2 + 2 * r_e_km * h_km) / (r * numpy.cos(beta))
+
+#When the cosine reaches 1 the orbit never enters the shadow. Capping it at 1 makes the half angle 0 instead of an error.
+	half_angle = numpy.arccos(numpy.minimum(arg, 1))
+
+#The spacecraft moves around a circular orbit at a constant rate, so the fraction of time in shadow is the shadow arc divided by the full circle
+	return half_angle / numpy.pi
+
+
+def orbital_period_min(h_km, r_e_km=6378.0, mu=398600.4418):
+	#Period of a circular orbit in minutes from Kepler's third law. The defaults are the Earth radius and gravitational parameter used in our CDR.
+
+#Orbit radius, the distance from the center of the Earth to the spacecraft
+	r = r_e_km + h_km
+
+#Kepler's third law gives the period in seconds, and dividing by 60 gives minutes
+	return 2 * numpy.pi * numpy.sqrt(r**3 / mu) / 60
