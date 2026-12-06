@@ -143,3 +143,50 @@ def orbital_period_min(h_km, r_e_km=6378.0, mu=398600.4418):
 
 #Kepler's third law gives the period in seconds, and dividing by 60 gives minutes
 	return 2 * numpy.pi * numpy.sqrt(r**3 / mu) / 60
+
+
+def random_unit_vectors(n, rng):
+	#Uniform random sun directions, the model for tumbling and Datalink. Returns an (n, 3) array.
+
+#A 3D standard normal vector points in a uniformly random direction, so dividing it by its length gives a uniform unit vector
+	v = rng.standard_normal((n, 3))
+	return v / numpy.linalg.norm(v, axis=1, keepdims=True)
+
+
+def face_powers(s, normals, p_faces):
+	#Cosine law power of every face for every sun direction. s is (n, 3) or one (3,) direction, normals and p_faces come from the face table. Returns one column per face.
+
+#A negative cosine means the sun is behind the face, so that face makes 0 W
+	return p_faces * numpy.maximum(s @ normals.T, 0.0)
+
+
+def sun_pointing_vectors(n, sigma, phi_star, rng):
+	#Sun directions while sun pointing: the best angle phi_star from +X in the XY plane plus independent N(0, sigma^2) errors out of and inside the plane. sigma and phi_star are in radians. Returns an (n, 3) array.
+
+#d_theta is drawn before d_phi. Changing this order changes every simulated number after it.
+	d_theta = rng.normal(0.0, sigma, n)
+	d_phi = rng.normal(0.0, sigma, n)
+	phi = phi_star + d_phi
+	c = numpy.cos(d_theta)
+	return numpy.column_stack((c * numpy.cos(phi), c * numpy.sin(phi), numpy.sin(d_theta)))
+
+
+def mean_and_se(x):
+	#Monte Carlo mean of x and its standard error s / sqrt(N)
+	return numpy.mean(x), numpy.std(x, ddof=1) / numpy.sqrt(len(x))
+
+
+def cov_and_se(x, y):
+	#Monte Carlo covariance of x and y and its standard error. cov_and_se(x, x) gives the variance.
+	prod = (x - numpy.mean(x)) * (y - numpy.mean(y))
+	return numpy.sum(prod) / (len(x) - 1), numpy.std(prod, ddof=1) / numpy.sqrt(len(x))
+
+
+def check_table(title, rows):
+	#Prints analytic against simulated values. Each row is (name, analytic, simulated, se).
+	#A row prints False when the difference is more than 3 standard errors. Check the derivation first, then the simulation.
+	print(title)
+	print("Quantity                   Analytic      Simulated     Difference    SE           Within 3 SE")
+	for name, analytic, simulated, se in rows:
+		diff = simulated - analytic
+		print(name.ljust(26), str(round(analytic, 6)).ljust(13), str(round(simulated, 6)).ljust(13), str(round(diff, 6)).ljust(13), str(round(se, 6)).ljust(12), abs(diff) <= 3 * se)
