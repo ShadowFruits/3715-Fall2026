@@ -182,11 +182,16 @@ def cov_and_se(x, y):
 	return numpy.sum(prod) / (len(x) - 1), numpy.std(prod, ddof=1) / numpy.sqrt(len(x))
 
 
+#Every row printed by check_table, so Step 8 can put all the checks in one table
+CHECK_LOG = []
+
+
 def check_table(title, rows):
 	#Prints analytic against simulated values. Each row is (name, analytic, simulated, se).
 	#A row prints False when the difference is more than 3 standard errors. Check the derivation first, then the simulation.
 	print(title)
 	print("Quantity                   Analytic      Simulated     Difference    SE           Within 3 SE")
 	for name, analytic, simulated, se in rows:
+		CHECK_LOG.append((title.strip(), name, analytic, simulated, se))
 		diff = simulated - analytic
 		print(name.ljust(26), str(round(analytic, 6)).ljust(13), str(round(simulated, 6)).ljust(13), str(round(diff, 6)).ljust(13), str(round(se, 6)).ljust(12), abs(diff) <= 3 * se)
