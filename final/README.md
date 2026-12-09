@@ -2,9 +2,13 @@
 
 SEED = 644789544          #Drawn 2026-11-20, do not change
 
+
+
 **Part II Track A:** Build an Application (Orbit Power Generation for CADENCE)
 
-**Demo Video:** [YouTube link, add after recording]
+**Demo Video:** \[YouTube link, add after recording]
+
+
 
 **Team Members \& Responsibilities**
 
@@ -27,4 +31,5 @@ SEED = 644789544          #Drawn 2026-11-20, do not change
 
 **Total Notebook Runtime**:
 Part I: 0.36 minutes
-Part II: 0.22 minutes
+Part II: 0.21 minutes
+
