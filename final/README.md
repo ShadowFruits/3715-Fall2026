@@ -31,5 +31,5 @@ SEED = 644789544          #Drawn 2026-11-20, do not change
 
 **Total Notebook Runtime**:
 Part I: 0.36 minutes
-Part II: 0.21 minutes
+Part II: 0.23 minutes
 
