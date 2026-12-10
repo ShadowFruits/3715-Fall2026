@@ -6,7 +6,7 @@ SEED = 644789544          #Drawn 2026-11-20, do not change
 
 **Part II Track A:** Build an Application (Orbit Power Generation for CADENCE)
 
-**Demo Video:** \[YouTube link, add after recording]
+**Demo Video:** https://www.youtube.com/watch?v=K-qqMqQXhFU
 
 
 
